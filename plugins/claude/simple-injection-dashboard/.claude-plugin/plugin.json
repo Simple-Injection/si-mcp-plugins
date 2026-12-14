@@ -1,7 +1,7 @@
 {
   "name": "simple-injection-dashboard",
   "displayName": "Simple Injection",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Read company-scoped Simple Injection pump and tank-monitor telemetry, device status, history, and alarms. Read-only; cannot operate pumps or change setpoints.",
   "author": {
     "name": "Simple Injection",
@@ -11,7 +11,7 @@
   "repository": "https://github.com/Simple-Injection/si-mcp-plugins",
   "license": "Apache-2.0",
   "keywords": ["pumps", "telemetry", "tank-level", "alarms", "monitoring", "oilfield"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://simpleinjection.com/",
   "supportUrl": "https://simpleinjection.com/contact",
   "privacyPolicyUrl": "https://simpleinjection.com/privacy",

@@ -8,7 +8,7 @@ The plugin **cannot** operate equipment. It does not start or stop pumps, change
 |---|---|
 | Plugin ID | `simple-injection-dashboard` |
 | Display name | Simple Injection |
-| Version | 1.1.1 |
+| Version | Claude 1.1.2, OpenAI 1.1.1 |
 | MCP endpoint | `https://dashboard.simpleinjection.com/api/v1/mcp` (streamable HTTP) |
 | Auth | OAuth 2.0 with PKCE, scope `devices:read` |
 | Category | Business & Operations |
@@ -27,9 +27,10 @@ This repository hosts the same plugin for two platforms. Each platform gets its 
 ├── plugins/
 │   ├── claude/simple-injection-dashboard/     # Anthropic submission (plugin path)
 │   │   ├── .claude-plugin/plugin.json
+│   │   ├── .claude-plugin/icon.png            # Copy of shared/assets/icon.png (directory icon location)
 │   │   ├── .mcp.json                          # type "http" (Claude)
 │   │   ├── README.md                          # Listing description; discloses what the plugin sends
-│   │   └── assets/, skills/                   # Copies of shared/
+│   │   └── skills/                            # Copy of shared/skills
 │   └── openai/simple-injection-dashboard/     # OpenAI submission (zip this folder)
 │       ├── plugin.json                        # Portable manifest + review test cases
 │       ├── mcp.json                           # Portable MCP config (type "streamable-http")
@@ -42,7 +43,7 @@ This repository hosts the same plugin for two platforms. Each platform gets its 
 
 ### Shared files
 
-Plugin directories install only the plugin folder and reject symlinks, so shared files are committed as real copies. Edit them in `shared/`, then run:
+Plugin directories install only the plugin folder and reject symlinks, so shared files are committed as real copies. The Claude plugin takes only `icon.png`, at `.claude-plugin/icon.png`: the Claude directory rejects images the plugin does not use. Edit them in `shared/`, then run:
 
 ```
 scripts/sync-shared.sh           # update the copies
