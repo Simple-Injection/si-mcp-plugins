@@ -21,9 +21,13 @@ The plugin **cannot** operate equipment. It does not start or stop pumps, change
 | `get_device_alarms` | Active alarms and alarm history |
 | `get_profile` | The connected account and company |
 
-## Getting started
+## Example prompts
 
-The first time Claude uses the plugin, you are asked to sign in to the Simple Injection dashboard in your browser. Then ask, for example: "List my company's pumps and tank level monitors."
+- "List my company's pumps and tank level monitors, with their latest readings."
+- "Show the current head status, setpoints, and battery voltage of the pump with the smallest IMEI."
+- "Show tank level and battery history for that pump over the last 30 days."
+- "Show active alarms and the five most recent alarm-history entries for that pump."
+- "Which Simple Injection account is connected?"
 
 The privacy policy, terms of service, and support links are on the plugin's directory listing.
 

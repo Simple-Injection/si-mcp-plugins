@@ -8,7 +8,7 @@ The plugin **cannot** operate equipment. It does not start or stop pumps, change
 |---|---|
 | Plugin ID | `simple-injection-dashboard` |
 | Display name | Simple Injection |
-| Version | Claude 1.1.5, OpenAI 1.1.1 |
+| Version | Claude 1.1.6, OpenAI 1.1.1 |
 | MCP endpoint | `https://dashboard.simpleinjection.com/api/v1/mcp` (streamable HTTP) |
 | Auth | OAuth 2.0 with PKCE, scope `devices:read` |
 | Category | Business & Operations |
@@ -26,9 +26,8 @@ This repository hosts the same plugin for two platforms. Each platform gets its 
 │   └── skills/simple-injection-operations/SKILL.md
 ├── plugins/
 │   ├── claude/simple-injection-dashboard/     # Anthropic submission (plugin path)
-│   │   ├── .claude-plugin/plugin.json
+│   │   ├── .claude-plugin/plugin.json         # Manifest, with the MCP server inline (type "http")
 │   │   ├── .claude-plugin/icon.png            # Copy of shared/assets/icon.png (directory icon location)
-│   │   ├── .mcp.json                          # type "http" (Claude)
 │   │   ├── README.md                          # Listing description; discloses what the plugin sends
 │   │   └── skills/                            # Copy of shared/skills, without agents/openai.yaml
 │   └── openai/simple-injection-dashboard/     # OpenAI submission (zip this folder)
@@ -50,7 +49,7 @@ scripts/sync-shared.sh           # update the copies
 scripts/sync-shared.sh --check   # fail if any copy has drifted
 ```
 
-Platform-specific files (manifests, MCP configs, the Claude README) live only in their plugin folder. Both MCP configs must keep the same server ID and URL; they differ only in `type`, because the portable schema requires `streamable-http` and the Claude directory requires `http`.
+Platform-specific files (manifests, MCP configs, the Claude README) live only in their plugin folder. The Claude plugin declares its MCP server inline in `.claude-plugin/plugin.json` and ships no separate MCP config file, because the Claude directory's word check refuses text that names such files. All MCP configs must keep the same server ID and URL; they differ only in `type`, because the portable schema requires `streamable-http` and the Claude directory requires `http`.
 
 ## Tools
 
