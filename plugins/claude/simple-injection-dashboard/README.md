@@ -21,13 +21,9 @@ The plugin **cannot** operate equipment. It does not start or stop pumps, change
 | `get_device_alarms` | Active alarms and alarm history |
 | `get_profile` | The connected account and company |
 
-## Setup
+## Getting started
 
-```
-/plugin install simple-injection-dashboard --marketplace Simple-Injection/si-mcp-plugins
-```
-
-After installing, run `/mcp`, select `simple-injection-dashboard`, and complete the sign-in in your browser. Then ask, for example: "List my company's pumps and tank level monitors."
+Add the plugin from the Claude plugin directory. The first time Claude uses it, you are asked to sign in to the Simple Injection dashboard in your browser. Then ask, for example: "List my company's pumps and tank level monitors."
 
 ## Links
 

@@ -7,8 +7,9 @@
 #   scripts/sync-shared.sh --check  exit 1 if any copy differs from shared/
 #
 # Each platform takes only what it uses:
-#   claude: skills/, plus shared/assets/icon.png as .claude-plugin/icon.png
-#           (the Claude directory rejects unused images and wants the icon there)
+#   claude: skills/ without agents/openai.yaml (OpenAI-only), plus
+#           shared/assets/icon.png as .claude-plugin/icon.png (the Claude
+#           directory rejects files the plugin does not use)
 #   openai: skills/ and assets/ (logo and composer icon)
 set -euo pipefail
 
@@ -18,11 +19,12 @@ check=false
 
 status=0
 
-# sync <source> <target>: copy a file or directory, or in --check mode compare.
+# sync <source> <target> [exclude]: copy a file or directory, or in --check
+# mode compare. exclude is a basename left out of the copy (and the compare).
 sync() {
-  local src="$root/$1" dst="$root/$2"
+  local src="$root/$1" dst="$root/$2" exclude="${3:-}"
   if $check; then
-    if ! diff -r "$src" "$dst" >/dev/null 2>&1; then
+    if ! diff -r ${exclude:+-x "$exclude"} "$src" "$dst" >/dev/null 2>&1; then
       echo "out of sync: $2" >&2
       status=1
     fi
@@ -30,13 +32,15 @@ sync() {
     rm -rf "$dst"
     mkdir -p "$(dirname "$dst")"
     cp -R "$src" "$dst"
+    [[ -n "$exclude" ]] && find "$dst" -name "$exclude" -exec rm -rf {} +
   fi
+  return 0
 }
 
 claude=plugins/claude/simple-injection-dashboard
 openai=plugins/openai/simple-injection-dashboard
 
-sync shared/skills          "$claude/skills"
+sync shared/skills          "$claude/skills" agents
 sync shared/assets/icon.png "$claude/.claude-plugin/icon.png"
 
 sync shared/skills          "$openai/skills"

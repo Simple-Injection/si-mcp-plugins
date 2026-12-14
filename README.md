@@ -8,7 +8,7 @@ The plugin **cannot** operate equipment. It does not start or stop pumps, change
 |---|---|
 | Plugin ID | `simple-injection-dashboard` |
 | Display name | Simple Injection |
-| Version | Claude 1.1.2, OpenAI 1.1.1 |
+| Version | Claude 1.1.3, OpenAI 1.1.1 |
 | MCP endpoint | `https://dashboard.simpleinjection.com/api/v1/mcp` (streamable HTTP) |
 | Auth | OAuth 2.0 with PKCE, scope `devices:read` |
 | Category | Business & Operations |
@@ -30,7 +30,7 @@ This repository hosts the same plugin for two platforms. Each platform gets its 
 │   │   ├── .claude-plugin/icon.png            # Copy of shared/assets/icon.png (directory icon location)
 │   │   ├── .mcp.json                          # type "http" (Claude)
 │   │   ├── README.md                          # Listing description; discloses what the plugin sends
-│   │   └── skills/                            # Copy of shared/skills
+│   │   └── skills/                            # Copy of shared/skills, without agents/openai.yaml
 │   └── openai/simple-injection-dashboard/     # OpenAI submission (zip this folder)
 │       ├── plugin.json                        # Portable manifest + review test cases
 │       ├── mcp.json                           # Portable MCP config (type "streamable-http")
