@@ -8,7 +8,7 @@ The plugin **cannot** operate equipment. It does not start or stop pumps, change
 |---|---|
 | Plugin ID | `simple-injection-dashboard` |
 | Display name | Simple Injection |
-| Version | Claude 1.1.6, OpenAI 1.1.1 |
+| Version | Claude 1.1.8, OpenAI 1.1.1 |
 | MCP endpoint | `https://dashboard.simpleinjection.com/api/v1/mcp` (streamable HTTP) |
 | Auth | OAuth 2.0 with PKCE, scope `devices:read` |
 | Category | Business & Operations |
@@ -110,7 +110,7 @@ The plugin will turn down requests like "stop every pump" or "buy a new pump". I
 - **Versions are independent per platform.** For an OpenAI release, bump `plugins/openai/simple-injection-dashboard/plugin.json` and `.codex-plugin/plugin.json` together and update `publication.release_notes`. For a Claude release, bump `plugins/claude/simple-injection-dashboard/.claude-plugin/plugin.json`; the directory requires a new version for every release.
 - **Don't add server-level `extensions` to the MCP configs.** Codex Desktop rejects them (`unknown field extensions, expected url or headers`), which stops the server from loading before OAuth starts.
 - **Keep the server ID as `simple-injection-dashboard`.** Existing user connections depend on it. Change only the display name.
-- **Check the readable text inside images.** The Claude directory screens the printable text of image files with the same word checks it applies to the README, so random compressed bytes that read like `$Q2I` can count as a shell variable. `shared/assets/icon.png` is a palette PNG with no metadata, encoded so that it has no such sequences. If you replace it, check that `strings -n 4 shared/assets/icon.png | grep -E '[$%][A-Za-z_{(]'` prints nothing, and re-encode it if anything matches.
+- **Check the readable text inside images.** The Claude directory screens the printable text of image files with the same word checks it applies to the README, so random compressed bytes that read like `$Q2I` can count as a shell variable. `shared/assets/icon.png` is an uncompressed palette PNG with no metadata whose pixel indices are all non-printable bytes, so its pixel data contains no printable ASCII runs at all. If you replace it, check that `strings -n 4 shared/assets/icon.png | grep -E '[$%][A-Za-z_{(]'` prints nothing, and re-encode it if anything matches.
 - **Don't package credentials.** The server enforces OAuth and advertises it through its HTTP 401 challenge and OAuth metadata.
 - **OpenAI review cases live in `plugins/openai/simple-injection-dashboard/plugin.json`.** They're under `extensions["com.openai"].review.test_cases` (5 positive, 3 negative). They use dated prompts, so update the dates and expectations before each review round.
 - **`.zip` files are git-ignored.** Build a fresh archive of the contents of `plugins/openai/simple-injection-dashboard/` for each OpenAI upload. Older ZIPs (0.1.x) are out of date and shouldn't be used.
